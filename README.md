@@ -15,6 +15,7 @@ Material didáctico de programación en **castellano y valenciano**, con explica
 | Introducción a Java | Historia y características, tipos de datos, variables, constantes, operadores, estructuras de control, arrays, cadenas y entrada/salida. |
 | Funciones en Java | Métodos, declaración y llamada, flujo de ejecución, ámbito de las variables, paso de argumentos, sobrecarga, `varargs` y recursión. Incluye esquemas y aclaraciones destacadas con comparaciones cotidianas. |
 | [Testing con JUnit](src/content/docs/guides/testing-con-junit.md) | Unidad independiente: preparación sin gestor, primera prueba, ejecución, casos de prueba, aserciones, ciclo de vida e interpretación de fallos. |
+| [Programación orientada a objetos](src/content/docs/guides/programacion-orientada-a-objetos.md) | Doce páginas: clases, objetos, atributos, métodos de instancia, constructores, `this`, encapsulación, `static`, referencias, arrays y JUnit. Hilo conductor: `Automovil`; herencia y polimorfismo quedan para unidades posteriores. |
 
 
 El apartado de testing utiliza VS Code sin Maven ni Gradle, con JUnit Jupiter 5.13.4 y Console Standalone 1.13.4. Los [ejemplos editables](ejemplos/testing-junit/es/README.md) contienen 18 tests. El JAR de JUnit se descarga por separado, siguiendo la guía. El material explica aserciones de valor, booleanos, arrays, referencias nulas, mensajes y `@DisplayName`, e incluye las cuatro anotaciones del ciclo de vida con datos independientes por prueba. Los fuentes de cada idioma están en `ejemplos/testing-junit/`; después de modificarlos, comprueba que los 18 tests siguen pasando.
@@ -24,6 +25,22 @@ El apartado de testing utiliza VS Code sin Maven ni Gradle, con JUnit Jupiter 5.
 Las presentaciones HTML, CSS y JavaScript residen en `public/diapositivas/`, con un índice `index.html` y versiones en castellano y valenciano. Se publican como archivos estáticos: `/ApuntesProgramacion/diapositivas/index.html`. Cada tema tiene su URL directa, por ejemplo `/ApuntesProgramacion/diapositivas/funciones-en-java-es.html` y `/ApuntesProgramacion/diapositivas/testing-con-junit-es.html`. El profesor compartirá los enlaces en Aules; no se añaden enlaces desde los apuntes, entradas de menú ni visores integrados.
 
 Funciones cuenta con 29 diapositivas y Testing con 30 en cada idioma. Incluyen ejemplos desarrollados, programas completos, esquemas de llamadas y tareas, razonamientos desplegables y errores deliberados identificados. Testing desglosa las aserciones, sus resultados de acierto y fallo, los límites y el ciclo de vida en VS Code sin gestor. Para actualizar las presentaciones, editar directamente esta carpeta y comprobar recursos, interacciones y compilación del sitio; no hay copias externas que sincronizar.
+
+POO incorpora **35 diapositivas por idioma**, con predicciones de resultados, razonamientos desplegables y dos trazas paso a paso. La [presentación castellana](public/diapositivas/poo-clases-y-objetos-es.html) tiene URL `/ApuntesProgramacion/diapositivas/poo-clases-y-objetos-es.html`; la valenciana cambia el sufijo a `-ca.html`.
+
+La introducción a POO define primero el paradigma y los objetos mediante un reproductor de música (estado, comportamiento y cambio de volumen); después presenta Automovil. Apuntes, diapositivas y guion mantienen esta misma entrada conceptual.
+
+`Automovil` avanza por versiones numeradas en los apuntes: **1** (datos fijos), **2** (velocidad), **3** (constructores), **4** (reglas: contrato, `acelerar` con límite, `frenar`, `setColor` y constructor validado, en Encapsulación) y **final** (constante y consulta estática, en Miembros de instancia y de clase). Cada archivo completo usa un bloque con `title` que indica ruta y versión, y marca con `ins={…}` las líneas nuevas o modificadas respecto a la anterior. Referencias, arrays y JUnit remiten a la versión final ya presentada; el ejemplo completo la reúne con `App` y las pruebas.
+
+Los esquemas de POO se generan con `python3 scripts/generar-diagramas-poo.py`, que escribe las versiones castellana y valenciana en `src/assets/poo/` y actualiza sus copias `poo-*.svg` de las diapositivas. Siguen un código visual común: clase con borde discontinuo y etiqueta CLASE, objeto con borde grueso y etiqueta OBJETO, variable en caja gris con una flecha de referencia y parámetro con borde de trazos cortos. La forma y la etiqueta transmiten el significado; el color solo lo refuerza. Para cambiar un esquema, edita el generador y vuelve a ejecutarlo en lugar de retocar los SVG.
+
+## Guiones y revisión didáctica
+
+Cada sección nueva incluye también un guion de vídeo en los dos idiomas. El [guion de POO](docs/guiones/poo.es.md) contiene doce bloques con narración, pantalla, código, pausas y demostraciones coordinadas con los apuntes y las diapositivas. Los [ejemplos por etapas](ejemplos/poo/es/README.md) contienen cuatro proyectos independientes y 18 tests del modelo final.
+
+El rol `.codex/agents/revisor-didactico.toml` aplica la skill externa `../Skills/revisar-material-java/SKILL.md`. Antes de entregar cambios, Codex delega una revisión independiente de apuntes, diapositivas y guion: introducciones, teoría destacada con comparaciones cotidianas, apoyo visual, conceptos nuevos del código, corrección, continuidad y equivalencia es/ca. El revisor informa y el principal corrige dentro del alcance acordado. Es una regla del flujo de Codex, no un vigilante de ediciones fuera de sesión; el rol nativo se descubre en una sesión nueva iniciada desde el repositorio y la sesión actual usa delegación con la misma skill.
+
+Para verificar POO: `python3 scripts/verificar-poo.py --junit /ruta/al/junit-platform-console-standalone-1.13.4.jar`. Usa un directorio temporal, requiere un JDK con `javac --release 8` y el JAR ya descargado; no altera los fuentes ni instala dependencias. Comprueba etapas, fragmentos, la versión 4 de Encapsulación, la versión final mostrada en Miembros, batería completa y errores deliberados. Sin `--junit` ejecuta todo excepto las pruebas JUnit.
 
 ## Trabajar en local
 

@@ -283,6 +283,99 @@ export default defineConfig({
                 },
               ],
             },
+            {
+              "label": "Programación orientada a objetos",
+              "translations": {
+                "ca": "Programació orientada a objectes"
+              },
+              "collapsed": true,
+              "items": [
+                {
+                  "label": "Introducción",
+                  "translations": {
+                    "ca": "Introducció"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos"
+                },
+                {
+                  "label": "Clases y objetos",
+                  "translations": {
+                    "ca": "Classes i objectes"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/clases-y-objetos"
+                },
+                {
+                  "label": "Nuestra primera clase",
+                  "translations": {
+                    "ca": "La nostra primera classe"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/primera-clase"
+                },
+                {
+                  "label": "Crear y utilizar objetos",
+                  "translations": {
+                    "ca": "Crear i utilitzar objectes"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/crear-y-utilizar-objetos"
+                },
+                {
+                  "label": "Métodos de instancia",
+                  "translations": {
+                    "ca": "Mètodes d’instància"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/metodos-de-instancia"
+                },
+                {
+                  "label": "Constructores y this",
+                  "translations": {
+                    "ca": "Constructors i this"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/constructores-y-this"
+                },
+                {
+                  "label": "Encapsulación y acceso",
+                  "translations": {
+                    "ca": "Encapsulació i accés"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/encapsulacion-y-acceso"
+                },
+                {
+                  "label": "Miembros de instancia y de clase",
+                  "translations": {
+                    "ca": "Membres d’instància i de classe"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/miembros-de-instancia-y-de-clase"
+                },
+                {
+                  "label": "Referencias, asignación y null",
+                  "translations": {
+                    "ca": "Referències, assignació i null"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/referencias-y-null"
+                },
+                {
+                  "label": "Arrays de objetos",
+                  "translations": {
+                    "ca": "Arrays d’objectes"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/arrays-de-objetos"
+                },
+                {
+                  "label": "Probar objetos con JUnit",
+                  "translations": {
+                    "ca": "Provar objectes amb JUnit"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/probar-objetos-con-junit"
+                },
+                {
+                  "label": "Ejemplo completo integrado",
+                  "translations": {
+                    "ca": "Exemple complet integrat"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/ejemplo-completo"
+                }
+              ]
+            },
           ],
         },
       ],

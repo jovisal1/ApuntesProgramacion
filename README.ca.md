@@ -15,6 +15,7 @@ Material didàctic de programació en **castellà i valencià**, amb explicacion
 | Introducció a Java | Història i característiques, tipus de dades, variables, constants, operadors, estructures de control, arrays, cadenes i entrada/eixida. |
 | Funcions en Java | Mètodes, declaració i crida, flux d’execució, àmbit de les variables, pas d’arguments, sobrecàrrega, `varargs` i recursió. Inclou esquemes i aclariments destacats amb comparacions quotidianes. |
 | [Testing amb JUnit](src/content/docs/ca/guides/testing-con-junit.md) | Unitat independent: preparació sense gestor, primera prova, execució, casos de prova, assercions, cicle de vida i interpretació d’errors. |
+| [Programació orientada a objectes](src/content/docs/ca/guides/programacion-orientada-a-objetos.md) | Dotze pàgines: classes, objectes, atributs, mètodes d’instància, constructors, `this`, encapsulació, `static`, referències, arrays i JUnit. Fil conductor: `Automovil`; herència i polimorfisme queden per a unitats posteriors. |
 
 
 L’apartat de testing utilitza VS Code sense Maven ni Gradle, amb JUnit Jupiter 5.13.4 i Console Standalone 1.13.4. Els [exemples editables](ejemplos/testing-junit/ca/README.md) contenen 18 tests. El JAR de JUnit es descarrega per separat, seguint la guia. El material explica assercions de valor, booleans, arrays, referències nul·les, missatges i `@DisplayName`, i inclou les quatre anotacions del cicle de vida amb dades independents per prova. Els fonts de cada idioma estan en `ejemplos/testing-junit/`; després de modificar-los, comprova que els 18 tests continuen passant.
@@ -24,6 +25,22 @@ L’apartat de testing utilitza VS Code sense Maven ni Gradle, amb JUnit Jupiter
 Les presentacions HTML, CSS i JavaScript residixen en `public/diapositivas/`, amb un índex `index.html` i versions en castellà i valencià. Es publiquen com a fitxers estàtics: `/ApuntesProgramacion/diapositivas/index.html`. Cada tema té la seua URL directa, per exemple `/ApuntesProgramacion/diapositivas/funciones-en-java-ca.html` i `/ApuntesProgramacion/diapositivas/testing-con-junit-ca.html`. El professor compartirà els enllaços en Aules; no s’afigen enllaços des dels apunts, entrades de menú ni visors integrats.
 
 Funcions té 29 diapositives i Testing en té 30 en cada idioma. Inclouen exemples desenvolupats, programes complets, esquemes de crides i tasques, raonaments desplegables i errors deliberats identificats. Testing desglossa les assercions, els seus resultats d’encert i error, els límits i el cicle de vida en VS Code sense gestor. Per a actualitzar les presentacions, editar directament esta carpeta i comprovar recursos, interaccions i compilació del lloc; no hi ha còpies externes per a sincronitzar.
+
+POO incorpora **35 diapositives per idioma**, amb prediccions de resultats, raonaments desplegables i dos traces pas a pas. La [presentació valenciana](public/diapositivas/poo-clases-y-objetos-ca.html) té URL `/ApuntesProgramacion/diapositivas/poo-clases-y-objetos-ca.html`; la castellana canvia el sufix a `-es.html`.
+
+La introducció a POO definix primer el paradigma i els objectes mitjançant un reproductor de música (estat, comportament i canvi de volum); després presenta Automovil. Apunts, diapositives i guió mantenen esta mateixa entrada conceptual.
+
+`Automovil` avança per versions numerades en els apunts: **1** (dades fixes), **2** (velocitat), **3** (constructors), **4** (regles: contracte, `acelerar` amb límit, `frenar`, `setColor` i constructor validat, en Encapsulació) i **final** (constant i consulta estàtica, en Membres d’instància i de classe). Cada fitxer complet usa un bloc amb `title` que indica ruta i versió, i marca amb `ins={…}` les línies noves o modificades respecte a l’anterior. Referències, arrays i JUnit remeten a la versió final ja presentada; l’exemple complet la reunix amb `App` i les proves.
+
+Els esquemes de POO es generen amb `python3 scripts/generar-diagramas-poo.py`, que escriu les versions castellana i valenciana en `src/assets/poo/` i actualitza les seues còpies `poo-*.svg` de les diapositives. Seguixen un codi visual comú: classe amb vora discontínua i etiqueta CLASSE, objecte amb vora gruixuda i etiqueta OBJECTE, variable en caixa grisa amb una fletxa de referència i paràmetre amb vora de traços curts. La forma i l’etiqueta transmeten el significat; el color només el reforça. Per a canviar un esquema, edita el generador i torna a executar-lo en lloc de retocar els SVG.
+
+## Guions i revisió didàctica
+
+Cada secció nova inclou també un guió de vídeo en els dos idiomes. El [guió de POO](docs/guiones/poo.ca.md) conté dotze blocs amb narració, pantalla, codi, pauses i demostracions coordinades amb els apunts i les diapositives. Els [exemples per etapes](ejemplos/poo/ca/README.md) contenen quatre projectes independents i 18 tests del model final.
+
+El rol `.codex/agents/revisor-didactico.toml` aplica la skill externa `../Skills/revisar-material-java/SKILL.md`. Abans d’entregar canvis, Codex delega una revisió independent dels apunts, les diapositives i el guió: introduccions, teoria destacada amb comparacions quotidianes, suport visual, conceptes nous del codi, correcció, continuïtat i equivalència es/ca. El revisor informa i el principal corregix dins de l’abast acordat. És una regla del flux de Codex, no un vigilant d’edicions fora de sessió; el rol natiu es descobrix en una sessió nova iniciada des del repositori i la sessió actual usa delegació amb la mateixa skill.
+
+Per a verificar POO: `python3 scripts/verificar-poo.py --junit /ruta/al/junit-platform-console-standalone-1.13.4.jar`. Usa un directori temporal, requerix un JDK amb `javac --release 8` i el JAR ja descarregat; no altera els fonts ni instal·la dependències. Comprova etapes, fragments, la versió 4 d’Encapsulació, la versió final mostrada en Membres, bateria completa i errors deliberats. Sense `--junit` executa tot excepte les proves JUnit.
 
 ## Treballar en local
 
