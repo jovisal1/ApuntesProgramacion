@@ -49,7 +49,7 @@ Nuestro ejemplo conductor será una pequeña flota. Cada automóvil mantendrá s
 
 ## Un aprendizaje que se construye por etapas
 
-Partimos de variables, condiciones, arrays, [métodos](/ApuntesProgramacion/guides/funciones-en-java/) y [pruebas con JUnit](/ApuntesProgramacion/guides/testing-con-junit/). Primero distinguiremos clases de objetos y construiremos una clase pequeña. Después incorporaremos comportamiento, constructores, encapsulación, miembros de clase y referencias; terminaremos con una flota y sus pruebas.
+Partimos de variables, condiciones, arrays, [métodos](/ApuntesProgramacion/guides/funciones-en-java/) y [pruebas con JUnit](/ApuntesProgramacion/guides/testing-con-junit/). Primero distinguiremos clases de objetos, construiremos una clase pequeña y aprenderemos a dibujarla en un diagrama de clases UML. Después incorporaremos comportamiento, constructores, encapsulación, miembros de clase y referencias; terminaremos con una flota y sus pruebas.
 
 Los ejemplos usan **VS Code sin Maven ni Gradle**, con clases públicas en archivos del mismo nombre y el `main` tradicional. Cada programa completo indica sus archivos. Los fragmentos identifican la clase o el método donde se colocan. `Automovil` crecerá por versiones: **versión 1**, 2, 3, 4 y **final**. El título de cada archivo completo indica su versión y las líneas resaltadas muestran qué cambia respecto a la anterior. Cada versión sustituye a la previa: **no copies varias versiones de `Automovil` dentro del mismo proyecto**.
 

@@ -2,7 +2,7 @@
 title: "Arrays de objetos"
 description: "Arrays de objetos."
 sidebar:
-  order: 10
+  order: 11
 ---
 
 Un array puede guardar referencias a objetos de una clase creada por nosotros. En lugar de mantener `auto1`, `auto2` y muchas variables sueltas, utilizaremos una **flota**. El array organiza referencias; no crea por sí mismo todos los automóviles.

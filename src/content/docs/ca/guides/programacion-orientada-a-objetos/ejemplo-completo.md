@@ -2,7 +2,7 @@
 title: "Exemple complet integrat"
 description: "Exemple complet integrat."
 sidebar:
-  order: 12
+  order: 13
 ---
 
 Reunirem allò que hem aprés en una flota menuda. `Automovil` serà responsable de les seues dades i regles, `App` coordinarà les crides i `AutomovilTest` verificarà el comportament. Usem la **versió final** d’`Automovil`, la mateixa que completàrem en [Membres d’instància i de classe](/ApuntesProgramacion/ca/guides/programacion-orientada-a-objetos/miembros-de-instancia-y-de-clase/); ací la reunim amb `App` i les proves.

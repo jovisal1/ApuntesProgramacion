@@ -2,7 +2,7 @@
 title: "Constructors i this"
 description: "Constructors i this."
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Un **constructor** inicialitza un objecte en crear-lo. Permet que `new Automovil("Seat", "Rojo", 100)` prepare les seues dades des del principi, en lloc d’obligar-nos a completar diverses assignacions després. No és un mètode ordinari ni declara un tipus de retorn.
@@ -76,6 +76,15 @@ System.out.println(primero.getColor());
 System.out.println(segundo.getColor());
 System.out.println(tercero.getPotencia());
 ```
+
+
+## Els constructors en el diagrama UML
+
+En un diagrama de classes, els constructors s’escriuen en el compartiment d’operacions, normalment al principi. Porten el nom de la classe i els seus paràmetres, però **no tenen tipus de retorn**, igual que en Java. Així queda la versió 3:
+
+![Classe Automovil de la versió 3 en UML. En el compartiment d’operacions apareixen primer tres constructors amb el nom de la classe i sense tipus de retorn: Automovil(marca: String, color: String, potencia: int), Automovil(marca: String, potencia: int) i Automovil(). Després, getMarca(): String, getVelocidad(): int i acelerar(incremento: int): void.](../../../../../assets/poo/uml-constructor-ca.svg)
+
+Els tres constructors compartixen nom i es distingixen pels seus paràmetres, igual que en el codi. Per a estalviar espai, el diagrama només mostra `getMarca()` i `getVelocidad()` entre les consultes.
 
 
 ## Quan existix el constructor predeterminat

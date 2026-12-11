@@ -2,7 +2,7 @@
 title: "Encapsulació i accés"
 description: "Encapsulació i accés."
 sidebar:
-  order: 7
+  order: 8
 ---
 
 **Encapsular** consistix a reunir l’estat i les seues operacions i controlar com s’utilitza eixe estat. Haver escrit `private` és un primer pas, però no és suficient si després oferim un mètode que permet qualsevol canvi sense respectar les regles de l’objecte. En esta pàgina construirem la **versió 4** d’`Automovil`: la mateixa classe dels constructors, ara amb regles que protegixen el seu estat.

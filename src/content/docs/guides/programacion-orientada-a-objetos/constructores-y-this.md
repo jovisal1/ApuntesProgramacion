@@ -2,7 +2,7 @@
 title: "Constructores y this"
 description: "Constructores y this."
 sidebar:
-  order: 6
+  order: 7
 ---
 
 Un **constructor** inicializa un objeto al crearlo. Permite que `new Automovil("Seat", "Rojo", 100)` prepare sus datos desde el principio, en lugar de obligarnos a completar varias asignaciones después. No es un método ordinario ni declara un tipo de retorno.
@@ -76,6 +76,15 @@ System.out.println(primero.getColor());
 System.out.println(segundo.getColor());
 System.out.println(tercero.getPotencia());
 ```
+
+
+## Los constructores en el diagrama UML
+
+En un diagrama de clases, los constructores se escriben en el compartimento de operaciones, normalmente al principio. Llevan el nombre de la clase y sus parámetros, pero **no tienen tipo de retorno**, igual que en Java. Así queda la versión 3:
+
+![Clase Automovil de la versión 3 en UML. En el compartimento de operaciones aparecen primero tres constructores con el nombre de la clase y sin tipo de retorno: Automovil(marca: String, color: String, potencia: int), Automovil(marca: String, potencia: int) y Automovil(). Después, getMarca(): String, getVelocidad(): int y acelerar(incremento: int): void.](../../../../assets/poo/uml-constructor-es.svg)
+
+Los tres constructores comparten nombre y se distinguen por sus parámetros, igual que en el código. Para ahorrar espacio, el diagrama solo muestra `getMarca()` y `getVelocidad()` entre las consultas.
 
 
 ## Cuándo existe el constructor predeterminado

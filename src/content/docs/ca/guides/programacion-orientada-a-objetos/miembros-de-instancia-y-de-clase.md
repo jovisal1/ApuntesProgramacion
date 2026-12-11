@@ -2,7 +2,7 @@
 title: "Membres d’instància i de classe"
 description: "Membres d’instància i de classe."
 sidebar:
-  order: 8
+  order: 9
 ---
 
 Ja coneixem mètodes estàtics i mètodes que es criden sobre un objecte. La diferència no està en què un siga més important: **els membres d’instància pertanyen a cada objecte i els membres `static`, a la classe**. Triem segons quina informació necessiten i quina responsabilitat tenen. Amb esta idea completarem la **versió final** d’`Automovil`.
@@ -96,6 +96,15 @@ Esta és la classe que usarem en la resta de la unitat: en referències, arrays,
 <p><strong>EN PARAULES SENZILLES</strong></p>
 <p>Les normes d’un joc poden indicar que tots els cotxes de joguet tenen un màxim de 200 punts. La norma és compartida; els punts que porta cada cotxe són propis. Fer compartit el marcador barrejaria les partides de tots.</p>
 </aside>
+
+
+## Els membres static en el diagrama UML
+
+En UML, els atributs i les operacions `static` se **subratllen**: així es distingixen dels membres d’instància (els atributs que cada objecte guarda per separat i les operacions que es criden sobre un objecte concret). Per a indicar que un atribut no es pot reassignar, com la nostra constant `final`, s’afig `{readOnly}` i, si volem, el seu valor inicial després de `=`:
+
+![Classe Automovil final en UML. L’atribut VELOCIDAD_MAXIMA: int = 200 {readOnly} i l’operació esPotenciaValida(potencia: int): boolean apareixen subratllats perquè són static. velocidad: int, getVelocidad(): int i acelerar(incremento: int): boolean no estan subratllats.](../../../../../assets/poo/uml-static-ca.svg)
+
+El diagrama mostra només alguns membres de la versió final per a destacar la diferència. `velocidad` no està subratllada perquè cada automòbil guarda la seua; `esPotenciaValida` sí que ho està perquè es crida sobre la classe, sense objecte receptor.
 
 
 ## Un camp estàtic que sí que canvia

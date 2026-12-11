@@ -2,7 +2,7 @@
 title: "Referencias, asignación y null"
 description: "Referencias, asignación y null."
 sidebar:
-  order: 9
+  order: 10
 ---
 
 Una variable de tipo `Automovil` guarda una **referencia**, no todos los atributos del automóvil dentro de la variable. Asignar esa referencia a otra variable no fabrica ni copia el objeto. Esta distinción explica por qué algunos cambios se observan desde lugares diferentes del programa.

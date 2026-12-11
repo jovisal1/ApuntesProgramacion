@@ -2,7 +2,7 @@
 title: "Miembros de instancia y de clase"
 description: "Miembros de instancia y de clase."
 sidebar:
-  order: 8
+  order: 9
 ---
 
 Ya conocemos métodos estáticos y métodos que se llaman sobre un objeto. La diferencia no está en que uno sea más importante: **los miembros de instancia pertenecen a cada objeto y los miembros `static`, a la clase**. Elegimos según qué información necesitan y qué responsabilidad tienen. Con esta idea completaremos la **versión final** de `Automovil`.
@@ -96,6 +96,15 @@ Esta es la clase que usaremos en el resto de la unidad: en referencias, arrays, 
 <p><strong>EN PALABRAS SENCILLAS</strong></p>
 <p>Las normas de un juego pueden indicar que todos los coches de juguete tienen un máximo de 200 puntos. La norma es compartida; los puntos que lleva cada coche son propios. Hacer compartido el marcador mezclaría las partidas de todos.</p>
 </aside>
+
+
+## Los miembros static en el diagrama UML
+
+En UML, los atributos y las operaciones `static` se **subrayan**: así se distinguen de los miembros de instancia (los atributos que cada objeto guarda por separado y las operaciones que se llaman sobre un objeto concreto). Para indicar que un atributo no se puede reasignar, como nuestra constante `final`, se añade `{readOnly}` y, si queremos, su valor inicial tras `=`:
+
+![Clase Automovil final en UML. El atributo VELOCIDAD_MAXIMA: int = 200 {readOnly} y la operación esPotenciaValida(potencia: int): boolean aparecen subrayados porque son static. velocidad: int, getVelocidad(): int y acelerar(incremento: int): boolean no están subrayados.](../../../../assets/poo/uml-static-es.svg)
+
+El diagrama muestra solo algunos miembros de la versión final para destacar la diferencia. `velocidad` no está subrayada porque cada automóvil guarda la suya; `esPotenciaValida` sí lo está porque se llama sobre la clase, sin objeto receptor.
 
 
 ## Un campo estático que sí cambia

@@ -2,7 +2,7 @@
 title: "Crear i utilitzar objectes"
 description: "Crear i utilitzar objectes."
 sidebar:
-  order: 4
+  order: 5
 ---
 
 Tenim una classe que descriu automòbils, però encara necessitem crear-los. **Declarar una variable i crear un objecte són operacions diferents**. En esta pàgina utilitzem la **versió 1** d’`Automovil`, de [la nostra primera classe](/ApuntesProgramacion/ca/guides/programacion-orientada-a-objetos/primera-clase/).

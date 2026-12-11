@@ -15,7 +15,7 @@ Material didàctic de programació en **castellà i valencià**, amb explicacion
 | Introducció a Java | Història i característiques, tipus de dades, variables, constants, operadors, estructures de control, arrays, cadenes i entrada/eixida. |
 | Funcions en Java | Mètodes, declaració i crida, flux d’execució, àmbit de les variables, pas d’arguments, sobrecàrrega, `varargs` i recursió. Inclou esquemes i aclariments destacats amb comparacions quotidianes. |
 | [Testing amb JUnit](src/content/docs/ca/guides/testing-con-junit.md) | Unitat independent: preparació sense gestor, primera prova, execució, casos de prova, assercions, cicle de vida i interpretació d’errors. |
-| [Programació orientada a objectes](src/content/docs/ca/guides/programacion-orientada-a-objetos.md) | Dotze pàgines: classes, objectes, atributs, mètodes d’instància, constructors, `this`, encapsulació, `static`, referències, arrays i JUnit. Fil conductor: `Automovil`; herència i polimorfisme queden per a unitats posteriors. |
+| [Programació orientada a objectes](src/content/docs/ca/guides/programacion-orientada-a-objetos.md) | Tretze pàgines: classes, objectes, atributs, diagrames de classes UML (classe, constructors, `static` i associació amb multiplicitat), mètodes d’instància, constructors, `this`, encapsulació, `static`, referències, arrays i JUnit. Fil conductor: `Automovil`; herència i polimorfisme queden per a unitats posteriors. |
 
 
 L’apartat de testing utilitza VS Code sense Maven ni Gradle, amb JUnit Jupiter 5.13.4 i Console Standalone 1.13.4. Els [exemples editables](ejemplos/testing-junit/ca/README.md) contenen 18 tests. El JAR de JUnit es descarrega per separat, seguint la guia. El material explica assercions de valor, booleans, arrays, referències nul·les, missatges i `@DisplayName`, i inclou les quatre anotacions del cicle de vida amb dades independents per prova. Els fonts de cada idioma estan en `ejemplos/testing-junit/`; després de modificar-los, comprova que els 18 tests continuen passant.
@@ -26,7 +26,7 @@ Les presentacions HTML, CSS i JavaScript residixen en `public/diapositivas/`, am
 
 Funcions té 29 diapositives i Testing en té 30 en cada idioma. Inclouen exemples desenvolupats, programes complets, esquemes de crides i tasques, raonaments desplegables i errors deliberats identificats. Testing desglossa les assercions, els seus resultats d’encert i error, els límits i el cicle de vida en VS Code sense gestor. Per a actualitzar les presentacions, editar directament esta carpeta i comprovar recursos, interaccions i compilació del lloc; no hi ha còpies externes per a sincronitzar.
 
-POO incorpora **35 diapositives per idioma**, amb prediccions de resultats, raonaments desplegables i dos traces pas a pas. La [presentació valenciana](public/diapositivas/poo-clases-y-objetos-ca.html) té URL `/ApuntesProgramacion/diapositivas/poo-clases-y-objetos-ca.html`; la castellana canvia el sufix a `-es.html`.
+POO incorpora **38 diapositives per idioma**, amb prediccions de resultats, raonaments desplegables, dos traces pas a pas i una traducció interactiva d’UML a Java. La [presentació valenciana](public/diapositivas/poo-clases-y-objetos-ca.html) té URL `/ApuntesProgramacion/diapositivas/poo-clases-y-objetos-ca.html`; la castellana canvia el sufix a `-es.html`.
 
 La introducció a POO definix primer el paradigma i els objectes mitjançant un reproductor de música (estat, comportament i canvi de volum); després presenta Automovil. Apunts, diapositives i guió mantenen esta mateixa entrada conceptual.
 

@@ -411,11 +411,177 @@ def flujo(lang):
     return s
 
 
+# ------------------------------------------------------------ diagramas UML
+# Notación UML estándar (distinta del código visual de los esquemas de objetos):
+# caja con tres compartimentos, borde continuo, miembros static subrayados.
+UML_FILL, UML_STROKE = "#efedf8", "#4b3f9e"
+
+
+def uml_class(s, x, y, w, name, attrs, ops, size=20, underline=()):
+    """Dibuja una clase UML y devuelve (x, y, w, h). underline: miembros static."""
+    line = size + 12
+    h_name, h_attrs, h_ops = 52, max(1, len(attrs)) * line + 18, max(1, len(ops)) * line + 18
+    h = h_name + h_attrs + h_ops
+    s.add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{UML_FILL}" stroke="{UML_STROKE}" stroke-width="2.5"/>')
+    s.add(f'<path d="M{x} {y + h_name}h{w}M{x} {y + h_name + h_attrs}h{w}" stroke="{UML_STROKE}" stroke-width="2"/>')
+    s.text(x + w / 2, y + 34, name, size=size + 4, bold=True, anchor="middle")
+    cy = y + h_name + 12 + size
+    for text in attrs:
+        uml_member(s, x + 18, cy, text, size, text in underline)
+        cy += line
+    cy = y + h_name + h_attrs + 12 + size
+    for text in ops:
+        uml_member(s, x + 18, cy, text, size, text in underline)
+        cy += line
+    return x, y, w, h
+
+
+def uml_member(s, x, y, text, size, underline):
+    s.text(x, y, text, size=size, mono=True)
+    if underline:
+        # Subrayado con la propia fuente: text-decoration se ajusta al ancho real del texto.
+        s.parts[-1] = s.parts[-1].replace("<text ", '<text text-decoration="underline" ', 1)
+
+
+def callout(s, x1, y1, x2, y2, label, anchor="start"):
+    s.add(f'<path d="M{x1} {y1}L{x2} {y2}" stroke="#8a5300" stroke-width="1.6" stroke-dasharray="4 4"/>')
+    s.add(f'<circle cx="{x1}" cy="{y1}" r="4" fill="#8a5300"/>')
+    s.text(x2 + (8 if anchor == "start" else -8), y2 + 6, label, size=17, anchor=anchor, fill="#8a5300")
+
+
+def uml_partes(lang):
+    s = Svg(960, 560, t("Partes de un diagrama de clase UML", "Parts d'un diagrama de classe UML", lang),
+            t("Clase Automovil en UML con tres compartimentos: nombre; atributos privados marca, color, potencia y "
+              "velocidad; y operaciones públicas getMarca(): String, getVelocidad(): int y acelerar(incremento: int): void. "
+              "Debajo se desglosan dos líneas: en «− velocidad: int» el signo indica visibilidad, después va el nombre y, "
+              "tras los dos puntos, el tipo; en «+ acelerar(incremento: int): void» aparecen visibilidad, nombre, "
+              "parámetros entre paréntesis y tipo de retorno.",
+              "Classe Automovil en UML amb tres compartiments: nom; atributs privats marca, color, potencia i velocidad; "
+              "i operacions públiques getMarca(): String, getVelocidad(): int i acelerar(incremento: int): void. "
+              "Davall es desglossen dues línies: en «− velocidad: int» el signe indica visibilitat, després va el nom i, "
+              "després dels dos punts, el tipus; en «+ acelerar(incremento: int): void» apareixen visibilitat, nom, "
+              "paràmetres entre parèntesis i tipus de retorn.", lang))
+    uml_class(s, 30, 20, 520, "Automovil",
+              ["− marca: String", "− color: String", "− potencia: int", "− velocidad: int"],
+              ["+ getMarca(): String", "+ getVelocidad(): int", "+ acelerar(incremento: int): void"])
+    callout(s, 552, 46, 600, 46, t("1. nombre de la clase", "1. nom de la classe", lang))
+    callout(s, 552, 150, 600, 150, t("2. atributos (datos)", "2. atributs (dades)", lang))
+    callout(s, 552, 280, 600, 280, t("3. operaciones (métodos)", "3. operacions (mètodes)", lang))
+    s.add('<path d="M20 378H940" stroke="#d9d7cd" stroke-width="2"/>')
+    size, cw = 24, 24 * 0.6
+
+    def anatomy(x, y, text, parts):
+        s.text(x, y, text, size=size, mono=True, bold=True)
+        for k, (start, end, label) in enumerate(parts):
+            x1, x2 = x + start * cw, x + end * cw - 3
+            yb = y + 12
+            s.add(f'<path d="M{x1:.0f} {yb}v8H{x2:.0f}v-8" fill="none" stroke="#8a5300" stroke-width="2"/>')
+            ly = y + 48 + (k % 2) * 30
+            s.add(f'<path d="M{(x1 + x2) / 2:.0f} {yb + 8}V{ly - 18}" stroke="#8a5300" stroke-width="1.4"/>')
+            s.text((x1 + x2) / 2, ly, label, size=16, anchor="middle", fill="#8a5300")
+
+    vis, nom = t("visibilidad", "visibilitat", lang), t("nombre", "nom", lang)
+    anatomy(40, 430, "− velocidad: int", [(0, 1, vis), (2, 11, nom), (11, 16, t("tipo", "tipus", lang))])
+    anatomy(370, 430, "+ acelerar(incremento: int): void",
+            [(0, 1, vis), (2, 10, nom), (10, 27, t("parámetros", "paràmetres", lang)),
+             (27, 33, t("tipo de retorno", "tipus de retorn", lang))])
+    return s
+
+
+def uml_conductor(lang):
+    s = Svg(960, 270, t("Atributo de otra clase dentro de la caja", "Atribut d'una altra classe dins de la caixa", lang),
+            t("Clase Conductor en UML con los atributos privados nombre: String y coche: Automovil, y las operaciones "
+              "getNombre(): String y getCoche(): Automovil. El tipo del atributo coche es otra clase.",
+              "Classe Conductor en UML amb els atributs privats nombre: String i coche: Automovil, i les operacions "
+              "getNombre(): String i getCoche(): Automovil. El tipus de l'atribut coche és una altra classe.", lang))
+    uml_class(s, 30, 30, 460, "Conductor", ["− nombre: String", "− coche: Automovil"],
+              ["+ getNombre(): String", "+ getCoche(): Automovil"])
+    callout(s, 300, 128, 560, 128, t("el tipo es otra clase", "el tipus és una altra classe", lang))
+    s.text(560, 175, t("Útil si Automovil no aparece", "Útil si Automovil no apareix", lang), size=17)
+    s.text(560, 200, t("en el mismo diagrama.", "en el mateix diagrama.", lang), size=17)
+    return s
+
+
+def uml_asociacion(lang):
+    s = Svg(960, 320, t("Asociación entre Conductor y Automovil", "Associació entre Conductor i Automovil", lang),
+            t("Conductor, con el atributo nombre, se une con una línea terminada en flecha a Automovil. Junto a Automovil "
+              "aparecen el rol − coche y la multiplicidad 0..1: cada conductor tiene ninguno o un automóvil. "
+              "La flecha indica que Conductor conoce su coche; Automovil no guarda su conductor.",
+              "Conductor, amb l'atribut nombre, s'unix amb una línia acabada en fletxa a Automovil. Al costat d'Automovil "
+              "apareixen el rol − coche i la multiplicitat 0..1: cada conductor té cap o un automòbil. "
+              "La fletxa indica que Conductor coneix el seu cotxe; Automovil no guarda el seu conductor.", lang))
+    _, _, _, h1 = uml_class(s, 20, 40, 330, "Conductor", ["− nombre: String"],
+                            ["+ getNombre(): String", "+ getCoche(): Automovil"], size=18)
+    uml_class(s, 640, 40, 300, "Automovil", ["− marca: String", "− color: String"],
+              ["+ getMarca(): String"], size=18)
+    y = 40 + 26
+    s.add(f'<path d="M350 {y + 70}H632" fill="none" stroke="{INK}" stroke-width="2.5"/>')
+    s.add(f'<path d="M616 {y + 60}L636 {y + 70}L616 {y + 80}" fill="none" stroke="{INK}" stroke-width="2.5"/>')
+    s.text(624, y + 52, "− coche", size=19, mono=True, anchor="end")
+    s.text(624, y + 102, "0..1", size=19, mono=True, anchor="end", bold=True)
+    s.text(480, 270, t("rol (nombre del atributo) y multiplicidad junto a la clase destino",
+                       "rol (nom de l'atribut) i multiplicitat al costat de la classe destí", lang), size=17, anchor="middle",
+           fill="#8a5300")
+    s.text(480, 298, t("la flecha: Conductor conoce su coche; Automovil no conoce al conductor",
+                       "la fletxa: Conductor coneix el seu cotxe; Automovil no coneix el conductor", lang), size=17,
+           anchor="middle", fill="#8a5300")
+    return s
+
+
+def uml_constructor(lang):
+    s = Svg(960, 450, t("Constructores en un diagrama UML", "Constructors en un diagrama UML", lang),
+            t("Clase Automovil de la versión 3 en UML. En el compartimento de operaciones aparecen primero tres "
+              "constructores con el nombre de la clase y sin tipo de retorno: Automovil(marca: String, color: String, "
+              "potencia: int), Automovil(marca: String, potencia: int) y Automovil(). Después, getMarca(): String, "
+              "getVelocidad(): int y acelerar(incremento: int): void.",
+              "Classe Automovil de la versió 3 en UML. En el compartiment d'operacions apareixen primer tres constructors "
+              "amb el nom de la classe i sense tipus de retorn: Automovil(marca: String, color: String, potencia: int), "
+              "Automovil(marca: String, potencia: int) i Automovil(). Després, getMarca(): String, getVelocidad(): int "
+              "i acelerar(incremento: int): void.", lang))
+    uml_class(s, 30, 20, 900, "Automovil",
+              ["− marca: String", "− color: String", "− potencia: int", "− velocidad: int"],
+              ["+ Automovil(marca: String, color: String, potencia: int)", "+ Automovil(marca: String, potencia: int)",
+               "+ Automovil()", "+ getMarca(): String", "+ getVelocidad(): int", "+ acelerar(incremento: int): void"],
+              size=19)
+    s.add('<path d="M712 226h10v88h-10" fill="none" stroke="#8a5300" stroke-width="2"/>')
+    s.text(736, 256, t("constructores:", "constructors:", lang), size=17, fill="#8a5300", bold=True)
+    s.text(736, 280, t("nombre de la clase,", "nom de la classe,", lang), size=17, fill="#8a5300")
+    s.text(736, 304, t("sin tipo de retorno", "sense tipus de retorn", lang), size=17, fill="#8a5300")
+    return s
+
+
+def uml_static(lang):
+    s = Svg(960, 330, t("Miembros static en un diagrama UML", "Membres static en un diagrama UML", lang),
+            t("Clase Automovil final en UML. El atributo VELOCIDAD_MAXIMA: int = 200 {readOnly} y la operación "
+              "esPotenciaValida(potencia: int): boolean aparecen subrayados porque son static. velocidad: int, "
+              "getVelocidad(): int y acelerar(incremento: int): boolean no están subrayados: son de instancia.",
+              "Classe Automovil final en UML. L'atribut VELOCIDAD_MAXIMA: int = 200 {readOnly} i l'operació "
+              "esPotenciaValida(potencia: int): boolean apareixen subratllats perquè són static. velocidad: int, "
+              "getVelocidad(): int i acelerar(incremento: int): boolean no estan subratllats: són d'instància.", lang))
+    static_attr = "+ VELOCIDAD_MAXIMA: int = 200 {readOnly}"
+    static_op = "+ esPotenciaValida(potencia: int): boolean"
+    uml_class(s, 30, 20, 640, "Automovil", [static_attr, "− marca: String", "− velocidad: int"],
+              [static_op, "+ getVelocidad(): int", "+ acelerar(incremento: int): boolean"], size=19,
+              underline=(static_attr, static_op))
+    callout(s, 650, 98, 690, 98, t("subrayado: static", "subratllat: static", lang))
+    s.text(698, 128, t("{readOnly}: final", "{readOnly}: final", lang), size=17, fill="#8a5300")
+    callout(s, 650, 210, 690, 210, t("subrayado: static", "subratllat: static", lang))
+    s.text(698, 266, t("Sin subrayar: de instancia", "Sense subratllar: d'instància", lang), size=17, fill="#8a5300")
+    s.text(698, 290, t("(datos de cada objeto u", "(dades de cada objecte o", lang), size=17, fill="#8a5300")
+    s.text(698, 314, t("operaciones sobre un objeto)", "operacions sobre un objecte)", lang), size=17, fill="#8a5300")
+    return s
+
+
 DIAGRAMAS = {
     "modelo": modelo, "clase": clase, "creacion": creacion, "estado": estado, "constructor": constructor,
     "encapsulacion": encapsulacion, "static": static, "referencias": referencias, "reasignacion": reasignacion,
     "paso-argumentos": paso_argumentos, "array": array, "pruebas": pruebas, "flujo": flujo,
+    "uml-partes": uml_partes, "uml-conductor": uml_conductor, "uml-asociacion": uml_asociacion,
+    "uml-constructor": uml_constructor, "uml-static": uml_static,
 }
+
+# Esquemas nuevos que también usan las diapositivas (los demás se copian si ya existen allí).
+EN_DIAPOSITIVAS = {"uml-partes", "uml-asociacion"}
 
 if __name__ == "__main__":
     for name, build in DIAGRAMAS.items():
@@ -423,6 +589,6 @@ if __name__ == "__main__":
             svg = build(lang).render()
             (ASSETS / f"{name}-{suffix}.svg").write_text(svg)
             copy = SLIDES / f"poo-{name}-{suffix}.svg"
-            if copy.exists():
+            if copy.exists() or name in EN_DIAPOSITIVAS:
                 copy.write_text(svg)
     print(f"{len(DIAGRAMAS) * 2} esquemas generados en {ASSETS.relative_to(ROOT)}")

@@ -38,7 +38,7 @@ Podem visualitzar l’estructura sense llegir totes les instruccions. Un diagram
 ![Automovil amb tres atributs privats i tres consultes públiques.](../../../../../assets/poo/clase-ca.svg)
 
 
-El símbol `-` indica accés privat i `+`, públic. `marca: String` descriu el tipus de l’atribut; `getMarca(): String` descriu un mètode i el tipus del seu resultat. El dibuix és un mapa de l’estructura, no codi que Java execute.
+El símbol `-` indica accés privat i `+`, públic. `marca: String` descriu el tipus de l’atribut; `getMarca(): String` descriu un mètode i el tipus del seu resultat. El dibuix és un mapa de l’estructura, no codi que Java execute. En la pàgina següent aprendrem a llegir i dibuixar estos diagrames amb més detall.
 
 <aside class="java-document-note">
 <p><strong>EN PARAULES SENZILLES</strong></p>

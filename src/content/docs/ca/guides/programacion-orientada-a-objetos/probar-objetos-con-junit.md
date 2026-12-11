@@ -2,7 +2,7 @@
 title: "Provar objectes amb JUnit"
 description: "Provar objectes amb JUnit."
 sidebar:
-  order: 11
+  order: 12
 ---
 
 Les proves de mètodes estàtics ens permetien comparar una entrada amb un resultat. Ara també comprovarem **l’estat inicial d’un objecte i com canvia després d’una seqüència de crides**. Un retorn correcte no és suficient si el mètode deixa els atributs en una situació incorrecta.

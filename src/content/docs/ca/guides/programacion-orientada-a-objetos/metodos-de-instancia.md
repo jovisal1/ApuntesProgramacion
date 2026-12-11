@@ -2,7 +2,7 @@
 title: "Mètodes d’instància"
 description: "Mètodes d’instància."
 sidebar:
-  order: 5
+  order: 6
 ---
 
 Un **mètode d’instància** s’executa sobre un objecte concret. A més d’utilitzar paràmetres i variables locals, pot consultar o modificar els atributs d’eixe objecte. La crida respon a dos preguntes: quina operació volem i **a quin objecte li la demanem**.

@@ -2,7 +2,7 @@
 title: "Probar objetos con JUnit"
 description: "Probar objetos con JUnit."
 sidebar:
-  order: 11
+  order: 12
 ---
 
 Las pruebas de métodos estáticos nos permitían comparar una entrada con un resultado. Ahora también comprobaremos **el estado inicial de un objeto y cómo cambia tras una secuencia de llamadas**. Un retorno correcto no basta si el método deja los atributos en una situación incorrecta.

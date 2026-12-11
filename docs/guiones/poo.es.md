@@ -1,6 +1,6 @@
 # Guion de vídeo: clases y objetos en Java
 
-Guion preparado para grabar una explicación con pantalla, voz y demostraciones. Duración orientativa: **38 minutos**, incluyendo escritura, ejecuciones, transiciones y pausas; no es una medida de la locución. Los bloques se pueden grabar por separado. El texto de narración es directamente utilizable; las acciones en pantalla y las pausas completan cada escena.
+Guion preparado para grabar una explicación con pantalla, voz y demostraciones. Duración orientativa: **41 minutos**, incluyendo escritura, ejecuciones, transiciones y pausas; no es una medida de la locución. Los bloques se pueden grabar por separado. El texto de narración es directamente utilizable; las acciones en pantalla y las pausas completan cada escena.
 
 Usar los [apuntes de la unidad](../../src/content/docs/guides/programacion-orientada-a-objetos.md), la [presentación castellana](../../public/diapositivas/poo-clases-y-objetos-es.html) y los [fuentes por etapas](../../ejemplos/poo/es/README.md). Abrir una etapa cada vez en VS Code; no juntar versiones de Automovil.
 
@@ -42,9 +42,21 @@ Este bloque explica leer la primera clase, con las diapositivas 6–7. Los tiemp
 
 **Pausa y demostración:** Detener el cursor sobre el atributo y después sobre return marca. Pedir que identifique dónde se guarda el dato y dónde se consulta.
 
-## 4. Crear y ejecutar · 08:00–10:30
+## 4. Diagramas de clases UML · 08:00–11:00
 
-Este bloque explica crear y ejecutar, con las diapositivas 8–9. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica diagramas de clases UML, con las diapositivas 8–10. Los tiempos son una pauta de grabación ajustable.
+
+**En pantalla:** Mostrar el diagrama de Automovil con sus tres compartimentos y señalar nombre, atributos y operaciones por turnos. Usar la diapositiva interactiva para traducir cada línea UML a Java. Después crear src/Conductor.java con el código de los apuntes en una copia de la etapa 01-primer-objeto y mostrar las dos formas de dibujarlo: el atributo dentro de la caja y la asociación con rol y multiplicidad.
+
+**Narración:**
+
+> Antes de seguir programando, aprendamos a dibujar una clase. UML es una notación estándar para describir programas orientados a objetos, y su diagrama de clases muestra la estructura sin escribir el código. Una clase es una caja con tres partes: arriba el nombre, en medio los atributos y abajo las operaciones. El signo menos significa privado y el más, público. Fijaos en el orden: en UML escribimos primero el nombre y, tras los dos puntos, el tipo; en Java el tipo va delante. Las operaciones muestran sus parámetros con el mismo formato y terminan con el tipo de retorno: acelerar recibe incremento, de tipo int, y devuelve void. El diagrama no dice cómo se calcula nada ni qué valores tiene cada coche: es el plano, no la fotografía. Ahora una clase nueva, Conductor. Tiene un nombre, que es un String, y un coche, que es un Automovil: el tipo de un atributo puede ser una clase que hemos escrito. Podemos escribir ese atributo dentro de la caja o, si las dos clases están en el diagrama, dibujar una línea de Conductor a Automovil. Junto a Automovil ponemos el rol, menos coche, y la multiplicidad cero punto punto uno: cada conductor tiene ninguno o un automóvil. La flecha indica que el conductor conoce su coche, pero el coche no guarda a su conductor. Usamos una forma u otra, nunca las dos a la vez. Por último, Conductor no copia los datos del coche: su atributo nos permitirá llegar a un automóvil que existe por separado, como veremos con las referencias.
+
+**Pausa y demostración:** Pausa de 5 segundos: mostrar la línea «+ getMarca(): String» y pedir que digan su declaración Java antes de revelarla. Después preguntar qué significa 0..1 junto a Automovil y si un automóvil sabe quién lo conduce.
+
+## 5. Crear y ejecutar · 11:00–13:30
+
+Este bloque explica crear y ejecutar, con las diapositivas 11–12. Los tiempos son una pauta de grabación ajustable.
 
 **En pantalla:** Abrir App.java de la misma etapa. Separar declaración y new en una copia temporal. Ejecutar la etapa y mostrar Seat, 100 y false.
 
@@ -54,9 +66,9 @@ Este bloque explica crear y ejecutar, con las diapositivas 8–9. Los tiempos so
 
 **Pausa y demostración:** Pedir que anticipe cuántos objetos existen al señalar cada new. Ejecutar y comparar la salida, sin cambiar el resultado esperado para que coincida con un error.
 
-## 5. Métodos y estado que permanece · 10:30–13:30
+## 6. Métodos y estado que permanece · 13:30–16:30
 
-Este bloque explica métodos y estado que permanece, con las diapositivas 10–11. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica métodos y estado que permanece, con las diapositivas 13–14. Los tiempos son una pauta de grabación ajustable.
 
 **En pantalla:** Cambiar al proyecto independiente 02-metodos. Mostrar la traza de estado en la presentación y después ejecutar App.
 
@@ -66,21 +78,21 @@ Este bloque explica métodos y estado que permanece, con las diapositivas 10–1
 
 **Pausa y demostración:** Avanzar y retroceder la traza. Antes del último paso preguntar por las dos velocidades; revelar 30 y 0 y ejecutar el programa para contrastarlo.
 
-## 6. Constructores y this · 13:30–17:00
+## 7. Constructores y this · 16:30–20:00
 
-Este bloque explica constructores y this, con las diapositivas 12–15. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica constructores y this, con las diapositivas 15–18. Los tiempos son una pauta de grabación ajustable.
 
-**En pantalla:** Abrir 03-constructores. Mostrar parámetros y atributos en columnas, las tres firmas y los valores Rojo, Blanco y 100.
+**En pantalla:** Abrir 03-constructores. Mostrar parámetros y atributos en columnas, las tres firmas y los valores Rojo, Blanco y 100. Mostrar el diagrama UML del constructor de los apuntes.
 
 **Narración:**
 
-> Ahora queremos elegir los datos de cada coche al crearlo. El constructor tiene el mismo nombre que la clase y no declara retorno, ni siquiera void. Se utiliza durante la creación con new. En this punto marca igual a marca, la izquierda es el hueco de la ficha del objeto y la derecha es el dato recibido como parámetro. Si escribimos marca igual a marca, solo asignamos el parámetro sobre sí mismo. También podemos ofrecer varias formas de construir: tres argumentos, dos o ninguno. El constructor de dos aporta el color Blanco y llama al de tres con this y paréntesis. No confundas esta llamada con this punto marca. Y recuerda: el compilador solo genera un constructor sin argumentos cuando no hemos declarado ninguno.
+> Ahora queremos elegir los datos de cada coche al crearlo. El constructor tiene el mismo nombre que la clase y no declara retorno, ni siquiera void. Se utiliza durante la creación con new. En this punto marca igual a marca, la izquierda es el hueco de la ficha del objeto y la derecha es el dato recibido como parámetro. Si escribimos marca igual a marca, solo asignamos el parámetro sobre sí mismo. También podemos ofrecer varias formas de construir: tres argumentos, dos o ninguno. El constructor de dos aporta el color Blanco y llama al de tres con this y paréntesis. No confundas esta llamada con this punto marca. Y recuerda: el compilador solo genera un constructor sin argumentos cuando no hemos declarado ninguno. En el diagrama UML, los constructores se escriben en el compartimento de operaciones con el nombre de la clase y sin tipo de retorno.
 
 **Pausa y demostración:** En una copia aislada, dejar solo el constructor de tres argumentos e intentar new Automovil(). Mostrar el error de compilación, explicar la causa y volver al proyecto correcto.
 
-## 7. Encapsular significa respetar reglas · 17:00–21:00
+## 8. Encapsular significa respetar reglas · 20:00–24:00
 
-Este bloque explica encapsular significa respetar reglas, con las diapositivas 16–20. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica encapsular significa respetar reglas, con las diapositivas 19–23. Los tiempos son una pauta de grabación ajustable.
 
 **En pantalla:** Abrir 04-completo y centrar la vista en acelerar y setColor. Mantener visible el diagrama 190 → petición 11 → rechazo. Después mostrar la validación del constructor.
 
@@ -90,21 +102,21 @@ Este bloque explica encapsular significa respetar reglas, con las diapositivas 1
 
 **Pausa y demostración:** Comparar por separado 190 + 10 y 190 + 11 desde un estado inicial de 190 en cada ensayo. Resaltar || y explicar que no se llama trim sobre null.
 
-## 8. Lo propio y lo compartido · 21:00–24:00
+## 9. Lo propio y lo compartido · 24:00–27:00
 
-Este bloque explica lo propio y lo compartido, con las diapositivas 21–23. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica lo propio y lo compartido, con las diapositivas 24–26. Los tiempos son una pauta de grabación ajustable.
 
-**En pantalla:** Mostrar el esquema static: una norma y dos marcadores. Abrir la constante y esPotenciaValida. El ejemplo Contador se muestra en un proyecto separado.
+**En pantalla:** Mostrar el esquema static: una norma y dos marcadores. Abrir la constante y esPotenciaValida. El ejemplo Contador se muestra en un proyecto separado. Mostrar el diagrama UML con los miembros static subrayados de los apuntes.
 
 **Narración:**
 
-> Cada automóvil conserva su velocidad. La norma del juego es compartida: por eso VELOCIDAD_MAXIMA es static. También es final, por lo que no podemos reasignarla. Pero static por sí solo no significa constante. En el ejemplo separado Contador, dos objetos pueden incrementar un único total compartido. No mide objetos vivos, sino llamadas a registrar. esPotenciaValida también es estático: solo necesita el argumento y no un coche concreto. En cambio, para consultar velocidad debemos elegir qué coche. main no dispone de this porque no tiene un receptor implícito, pero puede crear un automóvil y llamar a sus métodos. Hacer velocidad estática para arreglar una llamada sería mezclar los marcadores de todos.
+> Cada automóvil conserva su velocidad. La norma del juego es compartida: por eso VELOCIDAD_MAXIMA es static. También es final, por lo que no podemos reasignarla. Pero static por sí solo no significa constante. En el ejemplo separado Contador, dos objetos pueden incrementar un único total compartido. No mide objetos vivos, sino llamadas a registrar. esPotenciaValida también es estático: solo necesita el argumento y no un coche concreto. En cambio, para consultar velocidad debemos elegir qué coche. main no dispone de this porque no tiene un receptor implícito, pero puede crear un automóvil y llamar a sus métodos. Hacer velocidad estática para arreglar una llamada sería mezclar los marcadores de todos. En un diagrama UML, la constante y esPotenciaValida aparecen subrayadas porque son static; velocidad no, porque cada automóvil tiene la suya.
 
 **Pausa y demostración:** Preguntar qué debería compartir la flota: el límite o la velocidad actual. Revelar la diferencia con el diagrama y conservar los identificadores al volver al código.
 
-## 9. Seguir referencias y tratar null · 24:00–28:00
+## 10. Seguir referencias y tratar null · 27:00–31:00
 
-Este bloque explica seguir referencias y tratar null, con las diapositivas 24–27. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica seguir referencias y tratar null, con las diapositivas 27–30. Los tiempos son una pauta de grabación ajustable.
 
 **En pantalla:** Usar la traza alias. Partir siempre de un Seat nuevo a cero. Animar flechas entre variables y objetos, sin mostrar supuestas direcciones reales de memoria.
 
@@ -114,9 +126,9 @@ Este bloque explica seguir referencias y tratar null, con las diapositivas 24–
 
 **Pausa y demostración:** Detener la traza antes de la reasignación y pedir las dos velocidades finales. Mostrar después 20 y 5. El ejemplo preparar del texto comienza de nuevo a cero y termina con el coche original a 10; anunciar ese reinicio.
 
-## 10. Una flota en un array · 28:00–31:00
+## 11. Una flota en un array · 31:00–34:00
 
-Este bloque explica una flota en un array, con las diapositivas 28–29. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica una flota en un array, con las diapositivas 31–32. Los tiempos son una pauta de grabación ajustable.
 
 **En pantalla:** Dibujar tres casillas numeradas y dos objetos separados. Rellenar las flechas solo tras ejecutar cada new Automovil. Mostrar el for-each con el guardia de null.
 
@@ -126,9 +138,9 @@ Este bloque explica una flota en un array, con las diapositivas 28–29. Los tie
 
 **Pausa y demostración:** Preguntar qué contiene flota[2] antes de la comprobación. Revelar null y justificar por qué no se llama a getMarca en esa vuelta.
 
-## 11. Comprobar objetos con JUnit · 31:00–35:00
+## 12. Comprobar objetos con JUnit · 34:00–38:00
 
-Este bloque explica comprobar objetos con JUnit, con las diapositivas 30–32. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica comprobar objetos con JUnit, con las diapositivas 33–35. Los tiempos son una pauta de grabación ajustable.
 
 **En pantalla:** Mostrar primero la clase de un test inicial de los apuntes; añadir luego los dos métodos de ejemplo. Separar esta clase incremental de la batería de 18 tests de referencia.
 
@@ -138,9 +150,9 @@ Este bloque explica comprobar objetos con JUnit, con las diapositivas 30–32. L
 
 **Pausa y demostración:** En una copia temporal del modelo, cambiar velocidad a static y ejecutar el test de independencia. Explicar el fallo y restaurar la clase correcta; no cambiar el esperado a 30.
 
-## 12. Reunir las piezas · 35:00–38:00
+## 13. Reunir las piezas · 38:00–41:00
 
-Este bloque explica reunir las piezas, con las diapositivas 33–35. Los tiempos son una pauta de grabación ajustable.
+Este bloque explica reunir las piezas, con las diapositivas 36–38. Los tiempos son una pauta de grabación ajustable.
 
 **En pantalla:** Ejecutar App de 04-completo y cotejar la salida con los apuntes. Mostrar el esquema App–Automovil–AutomovilTest. Terminar señalando un objeto, una llamada y una aserción relacionada.
 

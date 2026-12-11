@@ -1,6 +1,6 @@
 # Guió de vídeo: classes i objectes en Java
 
-Guió preparat per a gravar una explicació amb pantalla, veu i demostracions. Duració orientativa: **38 minuts**, incloent escriptura, execucions, transicions i pauses; no és una mesura de la locució. Els blocs es poden gravar separadament. El text de narració és directament utilitzable; les accions en pantalla i les pauses completen cada escena.
+Guió preparat per a gravar una explicació amb pantalla, veu i demostracions. Duració orientativa: **41 minuts**, incloent escriptura, execucions, transicions i pauses; no és una mesura de la locució. Els blocs es poden gravar separadament. El text de narració és directament utilitzable; les accions en pantalla i les pauses completen cada escena.
 
 Usar els [apunts de la unitat](../../src/content/docs/ca/guides/programacion-orientada-a-objetos.md), la [presentació valenciana](../../public/diapositivas/poo-clases-y-objetos-ca.html) i els [fonts per etapes](../../ejemplos/poo/ca/README.md). Obrir una etapa cada vegada en VS Code; no ajuntar versions d’Automovil.
 
@@ -42,9 +42,21 @@ Este bloc explica llegir la primera classe, amb les diapositives 6–7. Els temp
 
 **Pausa i demostració:** Detindre el cursor sobre l’atribut i després sobre return marca. Demanar que identifique on es guarda la dada i on es consulta.
 
-## 4. Crear i executar · 08:00–10:30
+## 4. Diagrames de classes UML · 08:00–11:00
 
-Este bloc explica crear i executar, amb les diapositives 8–9. Els temps són una pauta de gravació ajustable.
+Este bloc explica diagrames de classes UML, amb les diapositives 8–10. Els temps són una pauta de gravació ajustable.
+
+**En pantalla:** Mostrar el diagrama d’Automovil amb els seus tres compartiments i assenyalar nom, atributs i operacions per torns. Usar la diapositiva interactiva per a traduir cada línia UML a Java. Després crear src/Conductor.java amb el codi dels apunts en una còpia de l’etapa 01-primer-objeto i mostrar les dues formes de dibuixar-lo: l’atribut dins de la caixa i l’associació amb rol i multiplicitat.
+
+**Narració:**
+
+> Abans de continuar programant, aprenguem a dibuixar una classe. UML és una notació estàndard per a descriure programes orientats a objectes, i el seu diagrama de classes mostra l’estructura sense escriure el codi. Una classe és una caixa amb tres parts: dalt el nom, al mig els atributs i baix les operacions. El signe menys significa privat i el més, públic. Fixeu-vos en l’ordre: en UML escrivim primer el nom i, després dels dos punts, el tipus; en Java el tipus va davant. Les operacions mostren els seus paràmetres amb el mateix format i acaben amb el tipus de retorn: acelerar rep incremento, de tipus int, i retorna void. El diagrama no diu com es calcula res ni quins valors té cada cotxe: és el plànol, no la fotografia. Ara una classe nova, Conductor. Té un nom, que és un String, i un cotxe, que és un Automovil: el tipus d’un atribut pot ser una classe que hem escrit. Podem escriure eixe atribut dins de la caixa o, si les dues classes estan en el diagrama, dibuixar una línia de Conductor a Automovil. Al costat d’Automovil posem el rol, menys coche, i la multiplicitat zero punt punt u: cada conductor té cap o un automòbil. La fletxa indica que el conductor coneix el seu cotxe, però el cotxe no guarda el seu conductor. Usem una forma o l’altra, mai les dues alhora. Finalment, Conductor no copia les dades del cotxe: el seu atribut ens permetrà arribar a un automòbil que existix per separat, com veurem amb les referències.
+
+**Pausa i demostració:** Pausa de 5 segons: mostrar la línia «+ getMarca(): String» i demanar que diguen la seua declaració Java abans de revelar-la. Després preguntar què significa 0..1 al costat d’Automovil i si un automòbil sap qui el conduïx.
+
+## 5. Crear i executar · 11:00–13:30
+
+Este bloc explica crear i executar, amb les diapositives 11–12. Els temps són una pauta de gravació ajustable.
 
 **En pantalla:** Obrir App.java de la mateixa etapa. Separar declaració i new en una còpia temporal. Executar l’etapa i mostrar Seat, 100 i false.
 
@@ -54,9 +66,9 @@ Este bloc explica crear i executar, amb les diapositives 8–9. Els temps són u
 
 **Pausa i demostració:** Demanar que anticipe quants objectes existixen en assenyalar cada new. Executar i comparar l’eixida, sense canviar el resultat esperat perquè coincidisca amb un error.
 
-## 5. Mètodes i estat que roman · 10:30–13:30
+## 6. Mètodes i estat que roman · 13:30–16:30
 
-Este bloc explica mètodes i estat que roman, amb les diapositives 10–11. Els temps són una pauta de gravació ajustable.
+Este bloc explica mètodes i estat que roman, amb les diapositives 13–14. Els temps són una pauta de gravació ajustable.
 
 **En pantalla:** Canviar al projecte independent 02-metodos. Mostrar la traça d’estat en la presentació i després executar App.
 
@@ -66,21 +78,21 @@ Este bloc explica mètodes i estat que roman, amb les diapositives 10–11. Els 
 
 **Pausa i demostració:** Avançar i retrocedir la traça. Abans de l’últim pas preguntar per les dos velocitats; revelar 30 i 0 i executar el programa per a contrastar-ho.
 
-## 6. Constructors i this · 13:30–17:00
+## 7. Constructors i this · 16:30–20:00
 
-Este bloc explica constructors i this, amb les diapositives 12–15. Els temps són una pauta de gravació ajustable.
+Este bloc explica constructors i this, amb les diapositives 15–18. Els temps són una pauta de gravació ajustable.
 
-**En pantalla:** Obrir 03-constructores. Mostrar paràmetres i atributs en columnes, les tres signatures i els valors Rojo, Blanco i 100.
+**En pantalla:** Obrir 03-constructores. Mostrar paràmetres i atributs en columnes, les tres signatures i els valors Rojo, Blanco i 100. Mostrar el diagrama UML del constructor dels apunts.
 
 **Narració:**
 
-> Ara volem triar les dades de cada cotxe en crear-lo. El constructor té el mateix nom que la classe i no declara retorn, ni tan sols void. S’utilitza durant la creació amb new. En this punt marca igual a marca, l’esquerra és el buit de la fitxa de l’objecte i la dreta és la dada rebuda com a paràmetre. Si escrivim marca igual a marca, només assignem el paràmetre sobre si mateix. També podem oferir diverses formes de construir: tres arguments, dos o cap. El constructor de dos aporta el color Blanco i crida el de tres amb this i parèntesis. No confongues esta crida amb this punt marca. I recorda: el compilador només genera un constructor sense arguments quan no n’hem declarat cap.
+> Ara volem triar les dades de cada cotxe en crear-lo. El constructor té el mateix nom que la classe i no declara retorn, ni tan sols void. S’utilitza durant la creació amb new. En this punt marca igual a marca, l’esquerra és el buit de la fitxa de l’objecte i la dreta és la dada rebuda com a paràmetre. Si escrivim marca igual a marca, només assignem el paràmetre sobre si mateix. També podem oferir diverses formes de construir: tres arguments, dos o cap. El constructor de dos aporta el color Blanco i crida el de tres amb this i parèntesis. No confongues esta crida amb this punt marca. I recorda: el compilador només genera un constructor sense arguments quan no n’hem declarat cap. En el diagrama UML, els constructors s’escriuen en el compartiment d’operacions amb el nom de la classe i sense tipus de retorn.
 
 **Pausa i demostració:** En una còpia aïllada, deixar només el constructor de tres arguments i intentar new Automovil(). Mostrar l’error de compilació, explicar la causa i tornar al projecte correcte.
 
-## 7. Encapsular significa respectar regles · 17:00–21:00
+## 8. Encapsular significa respectar regles · 20:00–24:00
 
-Este bloc explica encapsular significa respectar regles, amb les diapositives 16–20. Els temps són una pauta de gravació ajustable.
+Este bloc explica encapsular significa respectar regles, amb les diapositives 19–23. Els temps són una pauta de gravació ajustable.
 
 **En pantalla:** Obrir 04-completo i centrar la vista en acelerar i setColor. Mantindre visible el diagrama 190 → petició 11 → rebuig. Després mostrar la validació del constructor.
 
@@ -90,21 +102,21 @@ Este bloc explica encapsular significa respectar regles, amb les diapositives 16
 
 **Pausa i demostració:** Comparar per separat 190 + 10 i 190 + 11 des d’un estat inicial de 190 en cada assaig. Ressaltar || i explicar que no es crida trim sobre null.
 
-## 8. Allò propi i allò compartit · 21:00–24:00
+## 9. Allò propi i allò compartit · 24:00–27:00
 
-Este bloc explica allò propi i allò compartit, amb les diapositives 21–23. Els temps són una pauta de gravació ajustable.
+Este bloc explica allò propi i allò compartit, amb les diapositives 24–26. Els temps són una pauta de gravació ajustable.
 
-**En pantalla:** Mostrar l’esquema static: una norma i dos marcadors. Obrir la constant i esPotenciaValida. L’exemple Contador es mostra en un projecte separat.
+**En pantalla:** Mostrar l’esquema static: una norma i dos marcadors. Obrir la constant i esPotenciaValida. L’exemple Contador es mostra en un projecte separat. Mostrar el diagrama UML amb els membres static subratllats dels apunts.
 
 **Narració:**
 
-> Cada automòbil conserva la seua velocitat. La norma del joc és compartida: per això VELOCIDAD_MAXIMA és static. També és final, per la qual cosa no podem reassignar-la. Però static per si sol no significa constant. En l’exemple separat Contador, dos objectes poden incrementar un únic total compartit. No mesura objectes vius, sinó crides a registrar. esPotenciaValida també és estàtic: només necessita l’argument i no un cotxe concret. En canvi, per a consultar velocitat hem de triar quin cotxe. main no disposa de this perquè no té un receptor implícit, però pot crear un automòbil i cridar els seus mètodes. Fer velocidad estàtica per a arreglar una crida seria barrejar els marcadors de tots.
+> Cada automòbil conserva la seua velocitat. La norma del joc és compartida: per això VELOCIDAD_MAXIMA és static. També és final, per la qual cosa no podem reassignar-la. Però static per si sol no significa constant. En l’exemple separat Contador, dos objectes poden incrementar un únic total compartit. No mesura objectes vius, sinó crides a registrar. esPotenciaValida també és estàtic: només necessita l’argument i no un cotxe concret. En canvi, per a consultar velocitat hem de triar quin cotxe. main no disposa de this perquè no té un receptor implícit, però pot crear un automòbil i cridar els seus mètodes. Fer velocidad estàtica per a arreglar una crida seria barrejar els marcadors de tots. En un diagrama UML, la constant i esPotenciaValida apareixen subratllades perquè són static; velocidad no, perquè cada automòbil té la seua.
 
 **Pausa i demostració:** Preguntar què hauria de compartir la flota: el límit o la velocitat actual. Revelar la diferència amb el diagrama i conservar els identificadors en tornar al codi.
 
-## 9. Seguir referències i tractar null · 24:00–28:00
+## 10. Seguir referències i tractar null · 27:00–31:00
 
-Este bloc explica seguir referències i tractar null, amb les diapositives 24–27. Els temps són una pauta de gravació ajustable.
+Este bloc explica seguir referències i tractar null, amb les diapositives 27–30. Els temps són una pauta de gravació ajustable.
 
 **En pantalla:** Usar la traça alias. Partir sempre d’un Seat nou a zero. Animar fletxes entre variables i objectes, sense mostrar suposades adreces reals de memòria.
 
@@ -114,9 +126,9 @@ Este bloc explica seguir referències i tractar null, amb les diapositives 24–
 
 **Pausa i demostració:** Detindre la traça abans de la reassignació i demanar les dos velocitats finals. Mostrar després 20 i 5. L’exemple preparar del text comença de nou a zero i acaba amb el cotxe original a 10; anunciar eixe reinici.
 
-## 10. Una flota en un array · 28:00–31:00
+## 11. Una flota en un array · 31:00–34:00
 
-Este bloc explica una flota en un array, amb les diapositives 28–29. Els temps són una pauta de gravació ajustable.
+Este bloc explica una flota en un array, amb les diapositives 31–32. Els temps són una pauta de gravació ajustable.
 
 **En pantalla:** Dibuixar tres caselles numerades i dos objectes separats. Omplir les fletxes només després d’executar cada new Automovil. Mostrar el for-each amb la comprovació de null.
 
@@ -126,9 +138,9 @@ Este bloc explica una flota en un array, amb les diapositives 28–29. Els temps
 
 **Pausa i demostració:** Preguntar què conté flota[2] abans de la comprovació. Revelar null i justificar per què no es crida getMarca en eixa volta.
 
-## 11. Comprovar objectes amb JUnit · 31:00–35:00
+## 12. Comprovar objectes amb JUnit · 34:00–38:00
 
-Este bloc explica comprovar objectes amb JUnit, amb les diapositives 30–32. Els temps són una pauta de gravació ajustable.
+Este bloc explica comprovar objectes amb JUnit, amb les diapositives 33–35. Els temps són una pauta de gravació ajustable.
 
 **En pantalla:** Mostrar primer la classe d’un test inicial dels apunts; afegir després els dos mètodes d’exemple. Separar esta classe incremental de la bateria de 18 tests de referència.
 
@@ -138,9 +150,9 @@ Este bloc explica comprovar objectes amb JUnit, amb les diapositives 30–32. El
 
 **Pausa i demostració:** En una còpia temporal del model, canviar velocidad a static i executar el test d’independència. Explicar l’error i restaurar la classe correcta; no canviar l’esperat a 30.
 
-## 12. Reunir les peces · 35:00–38:00
+## 13. Reunir les peces · 38:00–41:00
 
-Este bloc explica reunir les peces, amb les diapositives 33–35. Els temps són una pauta de gravació ajustable.
+Este bloc explica reunir les peces, amb les diapositives 36–38. Els temps són una pauta de gravació ajustable.
 
 **En pantalla:** Executar App de 04-completo i contrastar l’eixida amb els apunts. Mostrar l’esquema App–Automovil–AutomovilTest. Acabar assenyalant un objecte, una crida i una asserció relacionada.
 

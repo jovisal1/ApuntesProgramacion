@@ -49,7 +49,7 @@ El nostre exemple conductor serà una flota menuda. Cada automòbil mantindrà l
 
 ## Un aprenentatge que es construïx per etapes
 
-Partim de variables, condicions, arrays, [mètodes](/ApuntesProgramacion/ca/guides/funciones-en-java/) i [proves amb JUnit](/ApuntesProgramacion/ca/guides/testing-con-junit/). Primer distingirem classes d’objectes i construirem una classe menuda. Després incorporarem comportament, constructors, encapsulació, membres de classe i referències; acabarem amb una flota i les seues proves.
+Partim de variables, condicions, arrays, [mètodes](/ApuntesProgramacion/ca/guides/funciones-en-java/) i [proves amb JUnit](/ApuntesProgramacion/ca/guides/testing-con-junit/). Primer distingirem classes d’objectes, construirem una classe menuda i aprendrem a dibuixar-la en un diagrama de classes UML. Després incorporarem comportament, constructors, encapsulació, membres de classe i referències; acabarem amb una flota i les seues proves.
 
 Els exemples usen **VS Code sense Maven ni Gradle**, amb classes públiques en fitxers del mateix nom i el `main` tradicional. Cada programa complet indica els seus fitxers. Els fragments identifiquen la classe o el mètode on es col·loquen. `Automovil` creixerà per versions: **versió 1**, 2, 3, 4 i **final**. El títol de cada fitxer complet indica la seua versió i les línies ressaltades mostren què canvia respecte a l’anterior. Cada versió substituïx la prèvia: **no copies diverses versions d’`Automovil` dins del mateix projecte**.
 

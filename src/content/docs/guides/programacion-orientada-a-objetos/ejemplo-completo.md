@@ -2,7 +2,7 @@
 title: "Ejemplo completo integrado"
 description: "Ejemplo completo integrado."
 sidebar:
-  order: 12
+  order: 13
 ---
 
 Reuniremos lo aprendido en una pequeña flota. `Automovil` será responsable de sus datos y reglas, `App` coordinará las llamadas y `AutomovilTest` verificará el comportamiento. Usamos la **versión final** de `Automovil`, la misma que completamos en [Miembros de instancia y de clase](/ApuntesProgramacion/guides/programacion-orientada-a-objetos/miembros-de-instancia-y-de-clase/); aquí la reunimos con `App` y las pruebas.

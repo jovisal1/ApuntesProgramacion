@@ -2,7 +2,7 @@
 title: "Referències, assignació i null"
 description: "Referències, assignació i null."
 sidebar:
-  order: 9
+  order: 10
 ---
 
 Una variable de tipus `Automovil` guarda una **referència**, no tots els atributs de l’automòbil dins de la variable. Assignar eixa referència a una altra variable no fabrica ni copia l’objecte. Esta distinció explica per què alguns canvis s’observen des de llocs diferents del programa.

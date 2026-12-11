@@ -2,7 +2,7 @@
 title: "Arrays d’objectes"
 description: "Arrays d’objectes."
 sidebar:
-  order: 10
+  order: 11
 ---
 
 Un array pot guardar referències a objectes d’una classe creada per nosaltres. En lloc de mantindre `auto1`, `auto2` i moltes variables soltes, utilitzarem una **flota**. L’array organitza referències; no crea per si mateix tots els automòbils.

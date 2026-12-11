@@ -1,23 +1,24 @@
 # Plan confirmado: clases y objetos
 
-Alcance confirmado el 24 de noviembre de 2026. Unidad independiente de doce páginas, es/ca, con Automovil como hilo conductor. Herencia y polimorfismo se estudiarán después. Sin apartado independiente de actividades ni pruebas de comprensión intercaladas.
+Alcance confirmado el 24 de noviembre de 2026. Unidad independiente de doce páginas (trece desde el 11/12/2026, con la página de UML), es/ca, con Automovil como hilo conductor. Herencia y polimorfismo se estudiarán después. Sin apartado independiente de actividades ni pruebas de comprensión intercaladas.
 
 1. Introducción
 2. Clases y objetos
 3. Nuestra primera clase
-4. Crear y utilizar objetos
-5. Métodos de instancia
-6. Constructores y this
-7. Encapsulación y acceso
-8. Miembros de instancia y de clase
-9. Referencias, asignación y null
-10. Arrays de objetos
-11. Probar objetos con JUnit
-12. Ejemplo completo integrado
+4. Diagramas de clases UML
+5. Crear y utilizar objetos
+6. Métodos de instancia
+7. Constructores y this
+8. Encapsulación y acceso
+9. Miembros de instancia y de clase
+10. Referencias, asignación y null
+11. Arrays de objetos
+12. Probar objetos con JUnit
+13. Ejemplo completo integrado
 
 Cuatro etapas ejecutables independientes. La versión provisional de acelerar devuelve void y tiene precondiciones; la final devuelve boolean y valida el rango 0..200. El límite es una regla didáctica, no una norma de tráfico. Constructores con validación mínima e IllegalArgumentException explicada sin desarrollar gestión de excepciones. No fijar el JDK docente según la máquina local.
 
-Soportes: esquemas SVG por idioma en src/assets/poo, generados con scripts/generar-diagramas-poo.py; los doce originales también están en la carpeta estática de diapositivas y los de reasignación y paso de argumentos solo en los apuntes; presentaciones de 35 diapositivas por idioma en public/diapositivas; guiones docs/guiones/poo.{es,ca}.md con doce bloques y narración utilizable. Sin enlaces de diapositivas en los apuntes ni en el menú. El revisor independiente comprobará los tres soportes y las traducciones.
+Soportes: esquemas SVG por idioma en src/assets/poo, generados con scripts/generar-diagramas-poo.py; los doce originales también están en la carpeta estática de diapositivas y los de reasignación y paso de argumentos solo en los apuntes; presentaciones de 38 diapositivas por idioma en public/diapositivas; guiones docs/guiones/poo.{es,ca}.md con trece bloques y narración utilizable. Sin enlaces de diapositivas en los apuntes ni en el menú. El revisor independiente comprobará los tres soportes y las traducciones.
 
 Fuentes consultadas:
 
@@ -27,6 +28,8 @@ Fuentes consultadas:
 - [RA del mòdul 0485](https://www.boe.es/eli/es/rd/2023/05/29/405): verificación docente, sin añadir la frase de referencia retirada en los apuntes.
 
 Correcciones conceptuales respecto a la fuente: constructor predeterminado solo si no se declara ningún constructor; el constructor no es un método ordinario ni tiene retorno implícito; this referencia el objeto, static no significa genérico y las referencias no son direcciones manipulables. La forma this(...) al principio se elige por compatibilidad, sin formular una regla universal sobre versiones recientes.
+
+Ampliación del 11 de diciembre de 2026, pedida y confirmada por el profesor: página «Diagramas de clases UML» justo después de «Nuestra primera clase» (orden 4; las siguientes avanzan un puesto, trece páginas). Contenido: compartimentos, visibilidad, `nombre: tipo`, operaciones con parámetros y retorno, tabla UML ↔ Java, y `Conductor` con `coche: Automovil` dibujado como atributo o como asociación con rol `- coche`, flecha de navegabilidad y multiplicidad `0..1`. La notación del constructor se añade en «Constructores y this» y la de `static` (subrayado, `{readOnly}`) en «Miembros de instancia y de clase». Agregación, composición y herencia quedan fuera. Cinco esquemas UML nuevos en el generador; tres diapositivas nuevas (38 por idioma), una con traducción interactiva UML → Java en `poo.js`; bloque 4 nuevo en el guion (41 minutos). `Conductor` se verifica con `verificar-poo.py`.
 
 Revisión del 24 de noviembre de 2026, pedida por el profesor: versiones numeradas de `Automovil` (1, 2, 3, 4 y final) con título de archivo y líneas resaltadas; la versión 4 reúne contrato, `acelerar`, `frenar`, `setColor` y constructor validado en Encapsulación; la final se presenta en Miembros y las páginas posteriores remiten a ella. La versión 3 conserva `acelerar` provisional. Esquemas regenerados con `scripts/generar-diagramas-poo.py` y código visual común; nuevos esquemas de reasignación y paso de argumentos solo en los apuntes. Las cuatro etapas ejecutables se mantienen; la versión 4 se verifica con el script. Sin cabeceras de recorrido, actividades ni enlaces a descargables. El alumnado no ejecuta desde el terminal: los apuntes y los README de ejemplos explican la ejecución con VS Code. Validación de esta revisión: `verificar-poo.py` superado sin JUnit (sin JAR disponible); build y revisión en navegador pendientes.
 

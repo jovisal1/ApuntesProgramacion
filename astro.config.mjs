@@ -312,6 +312,13 @@ export default defineConfig({
                   "slug": "guides/programacion-orientada-a-objetos/primera-clase"
                 },
                 {
+                  "label": "Diagramas de clases UML",
+                  "translations": {
+                    "ca": "Diagrames de classes UML"
+                  },
+                  "slug": "guides/programacion-orientada-a-objetos/diagramas-de-clases-uml"
+                },
+                {
                   "label": "Crear y utilizar objetos",
                   "translations": {
                     "ca": "Crear i utilitzar objectes"

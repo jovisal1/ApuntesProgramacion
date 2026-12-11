@@ -2,7 +2,7 @@
 title: "Métodos de instancia"
 description: "Métodos de instancia."
 sidebar:
-  order: 5
+  order: 6
 ---
 
 Un **método de instancia** se ejecuta sobre un objeto concreto. Además de utilizar parámetros y variables locales, puede consultar o modificar los atributos de ese objeto. La llamada responde a dos preguntas: qué operación queremos y **a qué objeto se la pedimos**.

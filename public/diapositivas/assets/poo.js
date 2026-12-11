@@ -33,4 +33,22 @@
     panel.querySelector('[data-reset]').addEventListener('click', () => { index = 0; render(); });
     render();
   });
+  // Traducción UML → Java: cada botón muestra la declaración equivalente y su explicación.
+  const uml = [
+    ['private String marca;', ca ? '− es private; el tipus String passa davant del nom.' : '− es private; el tipo String pasa delante del nombre.'],
+    ['private int velocidad;', ca ? 'Mateix patró: visibilitat, tipus i nom, acabat en punt i coma.' : 'Mismo patrón: visibilidad, tipo y nombre, terminado en punto y coma.'],
+    ['public String getMarca()', ca ? '+ es public; el tipus de retorn, que en UML va al final, passa davant del nom.' : '+ es public; el tipo de retorno, que en UML va al final, pasa delante del nombre.'],
+    ['public void acelerar(int incremento)', ca ? 'El paràmetre incremento: int s’escriu int incremento; void indica que no retorna cap valor.' : 'El parámetro incremento: int se escribe int incremento; void indica que no devuelve ningún valor.']
+  ];
+  document.querySelectorAll('[data-poo-uml]').forEach(panel => {
+    const slide = panel.closest('[data-slide]');
+    const code = slide.querySelector('[data-uml-java]');
+    const note = panel.querySelector('[data-uml-note]');
+    panel.querySelectorAll('[data-uml]').forEach(button => button.addEventListener('click', () => {
+      const [java, why] = uml[Number(button.dataset.uml)];
+      panel.querySelectorAll('[data-uml]').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+      code.textContent = `// UML: ${button.textContent}\n${java}`;
+      note.textContent = why;
+    }));
+  });
 })();

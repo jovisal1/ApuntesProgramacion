@@ -104,6 +104,21 @@ def main(jar):
                 compile_java([base / stage / "src/Automovil.java", source], folder)
                 assert command(["java", "-cp", str(folder), name], folder).strip() == expected
 
+            # Diagramas de clases UML: Conductor compila junto a la versión 1 y empieza sin coche ni nombre.
+            uml = tmp / lang / "uml"
+            uml.mkdir()
+            conductor = blocks(lang, "diagramas-de-clases-uml")
+            assert len(conductor) == 1
+            prueba = write(uml, "PruebaConductor.java", """class PruebaConductor {
+public static void main(String[] args) {
+ Conductor c = new Conductor();
+ Automovil coche = c.getCoche();
+ if (coche != null || c.getNombre() != null) throw new AssertionError();
+}}
+""")
+            compile_java([base / "01-primer-objeto/src/Automovil.java", write(uml, "Conductor.java", conductor[0]), prueba], uml)
+            command(["java", "-cp", str(uml), "PruebaConductor"], uml)
+
             folder = tmp / lang / "extras"
             folder.mkdir()
             # Métodos sueltos y declaraciones con contexto mínimo explícito.
@@ -181,7 +196,7 @@ public static void main(String[] args) {
                 command(["javac", "--release", "8", "-cp", str(folder), "-d", str(folder), str(error)], folder, expected=1)
             default = write(folder, "SoloConstructor.java", "class SoloConstructor {SoloConstructor(int dato){} public static void main(String[] args){new SoloConstructor();}}")
             command(["javac", "--release", "8", str(default)], folder, expected=1)
-            print(f"{lang}: fragmentos, versión 4, paso por valor, arrays y límites verificados; null y cinco errores de compilación detectados.", flush=True)
+            print(f"{lang}: fragmentos, Conductor (UML), versión 4, paso por valor, arrays y límites verificados; null y cinco errores de compilación detectados.", flush=True)
 
             if jar is None:
                 print(f"{lang}: pruebas JUnit omitidas (no se indicó --junit).", flush=True)
